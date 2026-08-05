@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Calculadora Científica</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">∑</span>
+      <h1>Calculadora Científica</h1>
+    </div>
+    <button id="themeToggle" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema">
+      <svg id="iconMoon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="iconSun" viewBox="0 0 24 24" width="20" height="20" style="display:none"><path fill="currentColor" d="M12 4.5a1 1 0 0 1-1-1V1a1 1 0 0 1 2 0v2.5a1 1 0 0 1-1 1zm0 19a1 1 0 0 1-1-1V20a1 1 0 0 1 2 0v2.5a1 1 0 0 1-1 1zm9.5-8.5H19a1 1 0 0 1 0-2h2.5a1 1 0 0 1 0 2zm-19 0H1a1 1 0 0 1 0-2h2.5a1 1 0 0 1 0 2zm14.7-6.7a1 1 0 0 1-.7-1.7l1.8-1.8a1 1 0 1 1 1.4 1.4L18 8.09a1 1 0 0 1-.8.21zM4.2 19.9a1 1 0 0 1-.7-1.71l1.77-1.77a1 1 0 1 1 1.42 1.41L4.9 19.6a1 1 0 0 1-.7.3zm15.6 0a1 1 0 0 1-.7-.3l-1.77-1.76a1 1 0 1 1 1.42-1.41l1.77 1.76a1 1 0 0 1-.72 1.71zM6 8.09a1 1 0 0 1-.71-.3L3.52 6a1 1 0 1 1 1.41-1.41L6.7 6.34A1 1 0 0 1 6 8.09zM12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6z"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="calc" role="tab" aria-selected="true">Calculadora</button>
+    <button class="tab-btn" data-tab="graph" role="tab" aria-selected="false">Gráfica</button>
+  </nav>
+
+  <main class="app-main">
+
+    <!-- ===================== CALCULATOR PANEL ===================== -->
+    <section id="calc-panel" class="panel active">
+      <div class="calc-card">
+
+        <div class="display">
+          <div class="expression" id="exprDisplay">&nbsp;</div>
+          <div class="result-row">
+            <div class="result" id="resultDisplay">0</div>
+          </div>
+          <div class="fraction-result" id="fracResultDisplay"></div>
+        </div>
+
+        <div class="calc-options">
+          <button id="degRadToggle" class="pill-btn" title="Grados / Radianes">RAD</button>
+          <button id="fracToggle" class="pill-btn active" title="Mostrar resultado como fracción">a/b</button>
+          <button id="historyToggle" class="pill-btn" title="Historial">Historial</button>
+        </div>
+
+        <div class="buttons-grid" id="buttonsGrid">
+          <button class="btn fn" data-insert="sin(">sin</button>
+          <button class="btn fn" data-insert="cos(">cos</button>
+          <button class="btn fn" data-insert="tan(">tan</button>
+          <button class="btn op" data-insert="(">(</button>
+          <button class="btn op" data-insert=")">)</button>
+
+          <button class="btn fn" data-insert="ln(">ln</button>
+          <button class="btn fn" data-insert="log(">log</button>
+          <button class="btn fn" data-wrap="sqrt">√</button>
+          <button class="btn fn" data-wrap="pow2">x²</button>
+          <button class="btn fn" data-insert="^">x^y</button>
+
+          <button class="btn fn" data-insert="π">π</button>
+          <button class="btn fn" data-insert="e">e</button>
+          <button class="btn fn" data-insert="%">%</button>
+          <button class="btn fn" data-wrap="inv">1/x</button>
+          <button class="btn danger" data-action="back">⌫</button>
+
+          <button class="btn num" data-insert="7">7</button>
+          <button class="btn num" data-insert="8">8</button>
+          <button class="btn num" data-insert="9">9</button>
+          <button class="btn op" data-insert="/">÷</button>
+          <button class="btn danger" data-action="clear">AC</button>
+
+          <button class="btn num" data-insert="4">4</button>
+          <button class="btn num" data-insert="5">5</button>
+          <button class="btn num" data-insert="6">6</button>
+          <button class="btn op" data-insert="*">×</button>
+          <button class="btn fn" data-wrap="fact">x!</button>
+
+          <button class="btn num" data-insert="1">1</button>
+          <button class="btn num" data-insert="2">2</button>
+          <button class="btn num" data-insert="3">3</button>
+          <button class="btn op" data-insert="-">−</button>
+          <button class="btn fn" data-insert="Ans">Ans</button>
+
+          <button class="btn num zero" data-insert="0">0</button>
+          <button class="btn num" data-insert=".">.</button>
+          <button class="btn op" data-insert="+">+</button>
+          <button class="btn equals" data-action="equals">=</button>
+        </div>
+
+        <div class="history-panel" id="historyPanel">
+          <div class="history-head">
+            <h3>Historial</h3>
+            <button id="clearHistory" class="link-btn">Borrar</button>
+          </div>
+          <ul id="historyList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GRAPH PANEL ===================== -->
+    <section id="graph-panel" class="panel">
+      <div class="graph-layout">
+        <div class="graph-sidebar">
+          <div class="function-list" id="functionList"></div>
+          <button id="addFunction" class="secondary-btn">+ Añadir función</button>
+          <button id="resetView" class="secondary-btn">Restablecer vista</button>
+          <p class="hint">Arrastra para mover · Rueda del ratón para zoom</p>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="graphCanvas"></canvas>
+          <div class="coord-readout" id="coordReadout"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

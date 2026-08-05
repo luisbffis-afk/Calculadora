@@ -1,0 +1,13 @@
+{
+  "name": "calculadora-cientifica",
+  "version": "1.0.0",
+  "description": "Calculadora científica web con soporte de fracciones exactas, funciones científicas y graficador interactivo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
